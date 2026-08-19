@@ -1,0 +1,742 @@
+<!doctype html>
+<html lang="es-CL">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Destilería Petricor · Gin Brouwershaven y Brandy Tres Bandurrias · Valdivia</title>
+<meta name="description" content="Destilería artesanal en Valdivia. Gin Brouwershaven Original y Murta (Oro Catad'Or 2023 y 2024) y Brandy Tres Bandurrias de manzana ancestral (Plata 2024). Despacho a todo Chile. +56 9 8967 2641.">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_CL">
+<meta property="og:site_name" content="Destilería Petricor">
+<meta property="og:title" content="Destilería Petricor · El espíritu de la lluvia, embotellado">
+<meta property="og:description" content="Gin Brouwershaven y Brandy Tres Bandurrias, destilados a mano en Valdivia. Tres medallas Catad'Or. Despacho a todo Chile.">
+<meta property="og:image" content="assets/duo.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="motion.css">
+
+<!--
+  CONTRATO DE DIRECCIÓN · Destilería Petricor
+
+  THESIS: una sola caída de agua desde la selva hasta la copa. La cámara no
+  recorre secciones: atraviesa un bosque, un alambique y una rama de murtas.
+  Rechaza la portada de licorería premium — botella flotando sobre negro con
+  degradado dorado y tres tarjetas iguales debajo.
+
+  OWN-WORLD: verde de selva mojada como suelo (#121815 / #2b423a). El oro
+  (#d4af37) solo toca lo que se puede tocar: precio, teléfono, medalla. La
+  terracota (#e07a5f) es de la murta y de nada más. Filetes de 1px al 28% como
+  grabado de etiqueta de botella; cero tarjetas, cada plano es una escena a su
+  profundidad. Cormorant Garamond en tamaño de cartel, Plus Jakarta Sans en
+  cuerpo: Archivo viene de una fundición latinoamericana y está hecha para
+  rotulación y etiqueta, que es el registro de una botella.
+
+  STORY: esto se hace a mano en Valdivia · tres medallas internacionales lo
+  respaldan · estos son los tres destilados y su precio · este es el número.
+
+  FIRST VIEWPORT: barra fija con isotipo, teléfono marcable y WhatsApp. El
+  túnel abre con el isotipo dorado suspendido sobre la selva y el titular
+  "El espíritu de la lluvia, embotellado."
+
+  FORM: túnel 3D (formato A del kit), 17 planos de profundidad.
+-->
+
+<style>
+:root{
+  --oro:#d4af37;
+  --oro-claro:#e7bf94;
+  --verde:#2b423a;
+  --fondo:#121815;
+  --fondo-hondo:#0a0f0d;
+  --texto:#f4f6f5;
+  --murta:#e07a5f;
+  --tenue:#a8b5ae;
+  --mk-primario:var(--oro);
+  --mk-fondo:var(--fondo);
+  --serif:"Cormorant Garamond",Georgia,"Times New Roman",serif;
+  --sans:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --filete:1px solid rgba(212,175,55,.28);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--fondo);color:var(--texto);
+  font-family:var(--sans);font-weight:300;line-height:1.6;
+  overflow-x:hidden;
+}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.02;letter-spacing:-.02em;margin:0}
+p{margin:0}
+
+/* ---------- barra fija: la conversión no se anima ---------- */
+.barra{
+  position:fixed;top:0;left:0;right:0;z-index:9996;
+  display:flex;align-items:center;gap:clamp(.5rem,2vw,1.5rem);
+  padding:.7rem clamp(.7rem,3vw,2rem);
+  background:linear-gradient(to bottom,rgba(10,15,13,.94),rgba(10,15,13,.72) 70%,transparent);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+}
+.barra__marca{display:flex;align-items:center;gap:.6rem;text-decoration:none;flex:0 0 auto}
+.barra__marca img{width:clamp(34px,4.4vw,44px);height:auto}
+.barra__nombre{
+  font-family:var(--serif);font-size:clamp(.95rem,1.5vw,1.15rem);letter-spacing:.16em;
+  text-transform:uppercase;color:var(--oro-claro);white-space:nowrap;
+}
+.barra__nombre span{display:block;font-family:var(--sans);font-size:.52em;letter-spacing:.3em;color:var(--tenue)}
+.barra__hueco{flex:1 1 auto}
+.barra__tel{
+  display:inline-flex;align-items:center;gap:.5rem;text-decoration:none;
+  font-family:var(--sans);font-size:clamp(.82rem,1.3vw,.95rem);font-weight:500;
+  letter-spacing:.04em;color:var(--texto);
+  border:var(--filete);border-radius:999px;padding:.5rem clamp(.7rem,1.6vw,1.1rem);
+  transition:border-color .3s,color .3s,background .3s;white-space:nowrap;
+}
+.barra__tel:hover,.barra__tel:focus-visible{background:rgba(212,175,55,.12);border-color:var(--oro);color:#fff}
+.barra__tel .num{display:none}
+.barra__wa{
+  display:inline-flex;align-items:center;gap:.5rem;text-decoration:none;
+  background:var(--oro);color:#161009;font-weight:600;
+  font-size:clamp(.78rem,1.2vw,.9rem);letter-spacing:.06em;text-transform:uppercase;
+  border-radius:999px;padding:.6rem clamp(.8rem,1.8vw,1.3rem);
+  transition:background .3s,transform .3s;white-space:nowrap;
+}
+.barra__wa:hover,.barra__wa:focus-visible{background:#e6c451;transform:translateY(-1px)}
+.barra__wa .txt{display:none}
+@media(min-width:760px){
+  .barra__tel .num{display:inline}
+  .barra__wa .txt{display:inline}
+}
+
+/* ---------- puerta de edad: un botón, no un formulario ---------- */
+.puerta{
+  position:fixed;inset:0;z-index:10000;display:grid;place-items:center;
+  background:var(--fondo-hondo);padding:1.5rem;text-align:center;
+}
+.puerta[hidden]{display:none}
+.puerta__caja{max-width:32rem}
+.puerta img{width:104px;margin:0 auto 1.8rem}
+.puerta h2{font-size:clamp(2rem,6vw,3rem);margin-bottom:.7rem}
+.puerta p{color:var(--tenue);font-size:clamp(.9rem,2.2vw,1rem);margin-bottom:2rem;line-height:1.7}
+.puerta__botones{display:flex;flex-wrap:wrap;gap:.8rem;justify-content:center}
+.puerta button{
+  font-family:var(--sans);font-size:.95rem;font-weight:600;letter-spacing:.06em;
+  padding:.95rem 1.9rem;border-radius:999px;cursor:pointer;transition:background .3s,color .3s;
+}
+.puerta .si{background:var(--oro);color:#161009;border:1px solid var(--oro)}
+.puerta .si:hover{background:#e6c451}
+.puerta .no{background:transparent;color:var(--tenue);border:var(--filete)}
+.puerta .no:hover{color:var(--texto);border-color:var(--oro)}
+.puerta small{display:block;margin-top:2rem;color:#6f7d76;font-size:.75rem;letter-spacing:.14em;text-transform:uppercase}
+
+/* ---------- el túnel ---------- */
+.mk-film{background:var(--fondo)}
+.mk-film-stage{background:radial-gradient(120% 90% at 50% 46%,#1a231e 0%,var(--fondo) 42%,var(--fondo-hondo) 100%)}
+.plano{
+  position:relative;z-index:2;
+  width:min(100% - 2.4rem,72rem);
+  max-height:88vh;
+  text-align:center;
+  padding:0;
+}
+.plano--ancho{width:min(100% - 1.6rem,68rem)}
+
+/* Los planos nacen más cerca que en el motor por defecto: con un texto largo en
+   foco, uno que asome demasiado pronto por detrás se lee a través y ensucia. */
+.mk-zshot{
+  opacity:min(
+    clamp(0,calc((var(--f) + 1.02) / .5),1),
+    clamp(0,calc((.40 - var(--f)) / .26),1)
+  );
+}
+
+/* velo bajo el texto: sin él, el plano que viene por detrás se lee encima.
+   Se desborda del bloque y muere antes del borde, para que no aparezca un cuadro. */
+.velo{padding:clamp(1.1rem,3.4vw,2.6rem) clamp(1rem,3vw,2.6rem)}
+.velo::before{
+  content:"";position:absolute;inset:-18% -12%;z-index:-1;pointer-events:none;
+  background:radial-gradient(closest-side ellipse at 50% 50%,
+    rgba(7,11,9,1) 0%,rgba(7,11,9,.99) 38%,rgba(7,11,9,.78) 64%,rgba(7,11,9,0) 100%);
+}
+
+/* foto de ambiente: vive DETRÁS del texto, muy apagada */
+.fondo{position:absolute;inset:0;z-index:0;overflow:hidden}
+.fondo img{
+  width:100%;height:100%;object-fit:cover;
+  -webkit-mask-image:radial-gradient(ellipse 72% 70% at 50% 48%,#000 30%,transparent 98%);
+  mask-image:radial-gradient(ellipse 72% 70% at 50% 48%,#000 30%,transparent 98%);
+}
+.fondo::after{
+  content:"";position:absolute;inset:0;
+  background:radial-gradient(90% 80% at 50% 50%,rgba(10,15,13,.86) 0%,rgba(10,15,13,.93) 60%,rgba(8,12,10,.98) 100%);
+}
+
+/* fotos que atravesamos: estas sí mandan en su plano */
+.dive{position:absolute;inset:0;z-index:1;overflow:hidden}
+.dive img{
+  width:100%;height:100%;object-fit:cover;
+  -webkit-mask-image:radial-gradient(ellipse 76% 74% at 50% 48%,#000 38%,rgba(0,0,0,.55) 74%,transparent 99%);
+  mask-image:radial-gradient(ellipse 76% 74% at 50% 48%,#000 38%,rgba(0,0,0,.55) 74%,transparent 99%);
+}
+.dive::after{
+  content:"";position:absolute;inset:0;
+  background:radial-gradient(80% 70% at 50% 50%,rgba(10,15,13,.12) 0%,rgba(10,15,13,.6) 62%,rgba(10,15,13,.92) 100%);
+}
+.dive__pie{
+  position:absolute;left:0;right:0;bottom:clamp(2rem,8vh,5rem);z-index:3;
+  padding:0 1.4rem;text-align:center;
+  /* nace al acercarse y muere justo al entrar en la foto: si sigue vivo mientras
+     la atravesamos, su texto gigante se lee encima del plano que está en foco */
+  opacity:min(
+    clamp(0,calc((var(--f,0) + .95) / .55),1),
+    clamp(0,calc((.02 - var(--f,0)) / .26),1)
+  );
+}
+.dive__pie p{
+  font-family:var(--serif);font-style:italic;
+  font-size:clamp(1.15rem,3.4vw,2.1rem);line-height:1.32;
+  max-width:26ch;margin:0 auto;
+  text-shadow:0 2px 18px rgba(0,0,0,.9),0 1px 3px rgba(0,0,0,.9);
+}
+
+/* tipos del túnel */
+.kicker{
+  font-family:var(--sans);font-size:clamp(.62rem,1.5vw,.72rem);font-weight:500;
+  letter-spacing:.36em;text-transform:uppercase;color:var(--oro);
+  margin-bottom:clamp(.9rem,2.4vw,1.5rem);
+}
+.titular{font-size:clamp(2.6rem,10.5vw,7.5rem);line-height:.96}
+.titular em{font-style:italic;color:var(--oro);display:block}
+.frase{font-size:clamp(1.5rem,5.2vw,3.6rem);line-height:1.14;max-width:19ch;margin-inline:auto}
+.frase em{font-style:italic;color:var(--oro-claro)}
+.cuerpo{
+  font-size:clamp(.92rem,2.3vw,1.05rem);color:#c9d3cd;line-height:1.72;
+  max-width:56ch;margin:clamp(1rem,2.6vw,1.6rem) auto 0;
+}
+.dato{
+  font-family:var(--sans);font-size:clamp(.68rem,1.7vw,.78rem);letter-spacing:.2em;
+  text-transform:uppercase;color:var(--tenue);
+}
+
+/* medallas */
+.medallas{display:flex;flex-wrap:wrap;gap:.6rem;justify-content:center;margin-top:clamp(1.4rem,3.4vw,2.4rem)}
+.medalla{
+  display:inline-flex;align-items:center;gap:.5rem;
+  border:var(--filete);border-radius:999px;padding:.45rem 1rem;
+  font-size:clamp(.66rem,1.6vw,.76rem);letter-spacing:.12em;text-transform:uppercase;color:var(--oro-claro);
+  background:rgba(212,175,55,.07);
+}
+.medalla b{font-weight:600;color:var(--oro)}
+.medalla--plata{color:#cdd6d2;background:rgba(205,214,210,.07);border-color:rgba(205,214,210,.26)}
+.medalla--plata b{color:#e3eae7}
+
+/* botella en foco */
+.botella{
+  display:grid;gap:clamp(1rem,3vw,2.4rem);align-items:center;
+  grid-template-columns:1fr;
+}
+@media(min-width:820px){.botella{grid-template-columns:minmax(0,auto) minmax(0,30rem);justify-content:center;text-align:left}}
+/* vitrina: la foto del cliente trae su ilustración de marca sobre papel claro.
+   En vez de romperla, se enciende como un escaparate dentro del bosque oscuro. */
+.botella__foto{
+  position:relative;justify-self:center;width:min(38vw,340px);
+  background:#f2efe7;border:1px solid rgba(212,175,55,.45);border-radius:2px;
+  padding:clamp(.5rem,1.4vw,.9rem);
+  box-shadow:0 22px 46px rgba(0,0,0,.55);
+}
+@media(max-width:819px){.botella__foto{width:min(56vw,230px)}}
+.botella__foto--persona{background:none;border:0;box-shadow:none;padding:0;overflow:hidden;border-radius:2px}
+.botella__nombre{font-size:clamp(1.9rem,6vw,3.6rem);line-height:1}
+.botella__nombre small{
+  display:block;font-family:var(--sans);font-size:clamp(.62rem,1.6vw,.72rem);
+  letter-spacing:.34em;text-transform:uppercase;color:var(--oro);margin-bottom:.5rem;font-weight:500;
+}
+.botella__ficha{
+  font-size:clamp(.86rem,2.1vw,.98rem);color:#c9d3cd;line-height:1.68;
+  margin-top:.9rem;max-width:44ch;
+}
+.botella__pie{
+  display:flex;flex-wrap:wrap;align-items:center;gap:.9rem 1.4rem;
+  margin-top:clamp(1rem,2.6vw,1.5rem);justify-content:center;
+}
+@media(min-width:820px){.botella__pie{justify-content:flex-start}}
+.precio{font-family:var(--serif);font-size:clamp(1.9rem,5vw,2.9rem);color:var(--oro);line-height:1}
+.precio small{font-family:var(--sans);display:block;font-size:.26em;letter-spacing:.24em;text-transform:uppercase;color:var(--tenue);margin-top:.4rem}
+.pedir{
+  display:inline-flex;align-items:center;gap:.55rem;text-decoration:none;
+  font-size:clamp(.76rem,1.9vw,.86rem);font-weight:600;letter-spacing:.1em;text-transform:uppercase;
+  border:1px solid var(--oro);color:var(--oro);border-radius:999px;padding:.75rem 1.4rem;
+  transition:background .3s,color .3s;
+}
+.pedir:hover,.pedir:focus-visible{background:var(--oro);color:#161009}
+.grado{
+  font-family:var(--sans);font-size:clamp(.66rem,1.6vw,.74rem);letter-spacing:.2em;
+  text-transform:uppercase;color:var(--tenue);
+}
+
+/* botánicos */
+.botanicos{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:clamp(.7rem,2vw,1.6rem);margin-top:clamp(1.2rem,3vw,2rem);text-align:left;
+}
+@media(min-width:700px){.botanicos{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.botanico{border-top:var(--filete);padding-top:.7rem}
+.botanico b{display:block;font-family:var(--serif);font-size:clamp(1.05rem,2.6vw,1.4rem);font-weight:400;color:var(--oro-claro)}
+.botanico span{font-size:clamp(.74rem,1.8vw,.83rem);color:var(--tenue);line-height:1.5;display:block;margin-top:.2rem}
+
+/* packs */
+.packs{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,9.5rem),1fr));
+  gap:clamp(.7rem,2vw,1.6rem);margin-top:clamp(1.2rem,3vw,2rem);
+}
+.pack{text-align:center}
+.pack img{
+  margin:0 auto;width:100%;max-width:min(34vw,160px);
+  aspect-ratio:1;object-fit:contain;
+  background:#f2efe7;border:1px solid rgba(212,175,55,.4);border-radius:2px;padding:.4rem;
+  box-shadow:0 14px 28px rgba(0,0,0,.5);
+}
+.pack b{display:block;font-family:var(--sans);font-weight:500;font-size:clamp(.72rem,1.8vw,.82rem);margin-top:.6rem;line-height:1.35}
+.pack span{display:block;font-family:var(--serif);font-size:clamp(1.05rem,2.6vw,1.4rem);color:var(--oro);margin-top:.25rem}
+
+/* cifras */
+.cifras{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,8rem),1fr));
+  gap:clamp(1.2rem,3.4vw,2.4rem);margin-top:clamp(1.4rem,3.4vw,2.4rem);
+}
+.cifra b{
+  display:block;font-family:var(--serif);font-size:clamp(2.6rem,8vw,4.6rem);
+  color:var(--oro);line-height:.9;font-weight:300;
+}
+.cifra span{display:block;font-size:clamp(.7rem,1.7vw,.79rem);letter-spacing:.14em;text-transform:uppercase;color:var(--tenue);margin-top:.6rem;line-height:1.4}
+
+/* puntos de venta */
+.puntos{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));
+  gap:.55rem clamp(1rem,3vw,2.4rem);margin-top:clamp(1.2rem,3vw,1.8rem);text-align:left;
+}
+.punto{display:flex;justify-content:space-between;gap:1rem;border-bottom:1px solid rgba(212,175,55,.16);padding:.5rem 0}
+.punto b{font-weight:500;font-size:clamp(.8rem,2vw,.9rem);color:var(--texto)}
+.punto span{font-size:clamp(.7rem,1.7vw,.78rem);color:var(--tenue);text-align:right}
+
+/* servicios B2B */
+.b2b{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr));gap:clamp(.8rem,2.4vw,1.6rem);margin-top:clamp(1.2rem,3vw,1.8rem);text-align:left}
+.b2b div{border-top:var(--filete);padding-top:.7rem}
+.b2b b{display:block;font-family:var(--serif);font-size:clamp(1.05rem,2.6vw,1.35rem);font-weight:400;color:var(--oro-claro)}
+.b2b span{display:block;font-size:clamp(.73rem,1.8vw,.82rem);color:var(--tenue);line-height:1.55;margin-top:.25rem}
+
+/* llamado final dentro del túnel */
+.telefonazo{
+  display:block;text-decoration:none;font-family:var(--serif);
+  font-size:clamp(2.2rem,9vw,5.8rem);color:var(--oro);line-height:1;
+  letter-spacing:-.02em;margin:clamp(.8rem,2.4vw,1.4rem) 0;
+  transition:color .3s;
+}
+.telefonazo:hover,.telefonazo:focus-visible{color:#f0d573}
+.acciones{display:flex;flex-wrap:wrap;gap:.8rem;justify-content:center;margin-top:clamp(1rem,2.6vw,1.6rem)}
+.wa-grande{
+  display:inline-flex;align-items:center;gap:.6rem;text-decoration:none;
+  background:var(--oro);color:#161009;font-weight:600;font-size:clamp(.82rem,2vw,.94rem);
+  letter-spacing:.08em;text-transform:uppercase;border-radius:999px;padding:.95rem 1.9rem;
+  transition:background .3s;
+}
+.wa-grande:hover,.wa-grande:focus-visible{background:#e6c451}
+
+/* burbuja flotante de WhatsApp */
+.burbuja{
+  position:fixed;right:16px;bottom:16px;z-index:9995;
+  display:flex;align-items:center;gap:.6rem;text-decoration:none;
+  background:var(--oro);color:#161009;font-weight:600;font-size:.85rem;letter-spacing:.04em;
+  border-radius:999px;padding:.8rem 1.2rem;
+  box-shadow:0 10px 26px rgba(0,0,0,.5);
+  transition:transform .3s,background .3s;
+}
+.burbuja:hover,.burbuja:focus-visible{transform:translateY(-2px);background:#e6c451}
+.burbuja span{display:none}
+@media(min-width:600px){.burbuja span{display:inline}}
+
+/* ---------- cierre estático ---------- */
+.cierre{
+  position:relative;z-index:2;background:var(--fondo-hondo);
+  border-top:var(--filete);
+  padding:clamp(3rem,9vw,6rem) clamp(1.2rem,5vw,4rem) clamp(6rem,10vw,4rem);
+}
+.cierre__rejilla{
+  max-width:76rem;margin:0 auto;display:grid;gap:clamp(2rem,5vw,3.5rem);
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));
+}
+.cierre h3{font-size:clamp(1.15rem,3vw,1.5rem);color:var(--oro-claro);margin-bottom:1rem}
+.cierre p,.cierre li{font-size:clamp(.85rem,2vw,.93rem);color:#c9d3cd;line-height:1.75}
+.cierre ul{list-style:none;padding:0;margin:0}
+.cierre li{padding:.22rem 0}
+.cierre a{color:var(--texto);text-decoration:none;border-bottom:1px solid rgba(212,175,55,.4);transition:color .3s}
+.cierre a:hover,.cierre a:focus-visible{color:var(--oro)}
+.cierre__tel{
+  font-family:var(--serif);font-size:clamp(1.6rem,4.5vw,2.2rem);color:var(--oro);
+  text-decoration:none;display:inline-block;margin:.3rem 0 .9rem;border:0!important;
+}
+.cierre__legal{
+  max-width:76rem;margin:clamp(2.5rem,6vw,4rem) auto 0;padding-top:1.6rem;
+  border-top:1px solid rgba(212,175,55,.16);
+  display:flex;flex-wrap:wrap;gap:.8rem 2rem;justify-content:space-between;
+  font-size:clamp(.7rem,1.7vw,.78rem);color:#6f7d76;letter-spacing:.06em;
+}
+.aviso{
+  text-transform:uppercase;letter-spacing:.18em;font-size:.7rem;color:var(--tenue);
+}
+.cierre__nota{
+  max-width:76rem;margin:1.2rem auto 0;text-align:center;
+  font-size:clamp(.68rem,1.6vw,.75rem);color:#6f7d76;letter-spacing:.06em;
+}
+
+@media(prefers-reduced-motion:reduce){
+  .plano{max-height:none;padding:clamp(2.5rem,8vw,5rem) 0}
+  .dive{position:relative;height:52vh}
+  .dive__pie{position:relative;bottom:auto;margin-top:1.4rem}
+}
+</style>
+</head>
+<body>
+
+<!-- Puerta de edad: obligatoria por ley, resuelta en un botón. -->
+<div class="puerta" id="puerta" role="dialog" aria-modal="true" aria-labelledby="puerta-t" hidden>
+  <div class="puerta__caja">
+    <img src="assets/logo.svg" alt="Destilería Petricor">
+    <h2 id="puerta-t">¿Tienes 18 años o más?</h2>
+    <p>Destilería Petricor elabora destilados de alta graduación. Para entrar al sitio debes tener la mayoría de edad.</p>
+    <div class="puerta__botones">
+      <button class="si" type="button" id="soy-mayor">Sí, tengo 18 años o más</button>
+      <button class="no" type="button" id="soy-menor">No</button>
+    </div>
+    <small>Consumo responsable de alcohol</small>
+  </div>
+</div>
+
+<!-- La conversión vive fuera de la película: siempre visible, en todas las pantallas. -->
+<header class="barra">
+  <a class="barra__marca" href="#inicio">
+    <img src="assets/logo.svg" alt="">
+    <span class="barra__nombre">Petricor<span>Valdivia</span></span>
+  </a>
+  <div class="barra__hueco"></div>
+  <a class="barra__tel" href="tel:+56989672641" aria-label="Llamar al +56 9 8967 2641">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>
+    <span class="num">+56 9 8967 2641</span>
+  </a>
+  <a class="barra__wa" href="https://wa.me/56989672641?text=Hola%2C%20quiero%20comprar%20destilados%20Petricor." target="_blank" rel="noopener">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.2-1.8-.9-2-1s-.5-.2-.7.1-.8 1-1 1.2-.4.2-.7 0a8 8 0 0 1-2.4-1.5 9 9 0 0 1-1.6-2c-.2-.3 0-.5.1-.6l.5-.6.3-.5v-.5l-1-2.3c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4a3 3 0 0 0-1 2.2 5.3 5.3 0 0 0 1.1 2.8 12 12 0 0 0 4.6 4c.6.3 1.1.4 1.5.6.6.2 1.2.2 1.6.1.5 0 1.5-.6 1.8-1.2s.3-1.2.2-1.3zM12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2z"/></svg>
+    <span class="txt">WhatsApp</span>
+  </a>
+</header>
+
+<a class="burbuja" href="https://wa.me/56989672641?text=Hola%2C%20quiero%20comprar%20destilados%20Petricor." target="_blank" rel="noopener" aria-label="Escribir por WhatsApp">
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.2-1.8-.9-2-1s-.5-.2-.7.1-.8 1-1 1.2-.4.2-.7 0a8 8 0 0 1-2.4-1.5 9 9 0 0 1-1.6-2c-.2-.3 0-.5.1-.6l.5-.6.3-.5v-.5l-1-2.3c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4a3 3 0 0 0-1 2.2 5.3 5.3 0 0 0 1.1 2.8 12 12 0 0 0 4.6 4c.6.3 1.1.4 1.5.6.6.2 1.2.2 1.6.1.5 0 1.5-.6 1.8-1.2s.3-1.2.2-1.3zM12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2z"/></svg>
+  <span>Escríbenos</span>
+</a>
+
+<main id="inicio">
+<div class="mk-film" data-mk-scrolly data-mk-shots="17" style="--mk-nshots:17">
+ <div class="mk-film-stage">
+  <div class="mk-tunnel">
+
+   <!-- 0 · la marca aparece en la niebla -->
+   <div class="mk-zshot mk-zfog" style="--zi:0">
+     <div class="fondo" aria-hidden="true"><img src="assets/selva.webp" alt=""></div>
+     <div class="plano velo">
+       <img src="assets/logo.svg" alt="Destilería Petricor" style="width:min(58vw,220px);margin:0 auto clamp(1.2rem,3vw,2rem)">
+       <p class="dato">Valdivia · Región de Los Ríos · Chile · desde 2021</p>
+     </div>
+   </div>
+
+   <!-- 1 · el titular -->
+   <div class="mk-zshot mk-zfog" style="--zi:1">
+     <div class="plano velo">
+       <h1 class="titular">El espíritu<br>de la lluvia,<em>embotellado.</em></h1>
+       <div class="medallas">
+         <span class="medalla"><b>Oro</b> Catad'Or 2023</span>
+         <span class="medalla"><b>Oro</b> Catad'Or 2024</span>
+         <span class="medalla medalla--plata"><b>Plata</b> Catad'Or 2024</span>
+       </div>
+     </div>
+   </div>
+
+   <!-- 2 · atravesamos la selva -->
+   <div class="mk-zshot mk-zfog" style="--zi:2">
+     <div class="dive"><img class="mk-fx-dive" src="assets/selva.webp" alt="Selva lluviosa valdiviana con helechos y musgo"></div>
+     <div class="dive__pie">
+       <p>Nuestros destilados nacen entre la selva valdiviana y las tradiciones del campo del sur de Chile.</p>
+     </div>
+   </div>
+
+   <!-- 3 · qué significa el nombre -->
+   <div class="mk-zshot mk-zfog" style="--zi:3">
+     <div class="plano velo">
+       <p class="kicker">Petricor</p>
+       <h2 class="frase">El olor que sube cuando la lluvia <em>toca la tierra seca.</em></h2>
+       <p class="cuerpo">Para nosotros evoca el poder de los sentidos para despertar recuerdos y conectar con un lugar. Esa sensibilidad guía nuestra forma de destilar.</p>
+     </div>
+   </div>
+
+   <!-- 4 · el oficio -->
+   <div class="mk-zshot mk-zfog" style="--zi:4">
+     <div class="fondo" aria-hidden="true"><img src="assets/manzanas.webp" alt=""></div>
+     <div class="plano velo">
+       <h2 class="frase">No apuramos las fermentaciones <em>ni forzamos los cortes.</em></h2>
+       <p class="cuerpo">Trabajamos en lotes pequeños, en planta propia en Valdivia, en alambiques de cobre de 3 a 500 litros. Cuidamos directamente la selección de ingredientes, las fermentaciones, los cortes, las infusiones y el embotellado. Sin base industrial pre-hecha.</p>
+     </div>
+   </div>
+
+   <!-- 5 · quién destila -->
+   <div class="mk-zshot mk-zfog" style="--zi:5">
+     <div class="plano velo">
+       <div class="botella">
+         <div class="botella__foto botella__foto--persona mk-zdepth" style="--z:60px">
+           <img src="assets/rodrigo.webp" alt="Rodrigo Montefusco, fundador y maestro destilador">
+         </div>
+         <div>
+           <h2 class="botella__nombre"><small>Fundador y maestro destilador</small>Rodrigo Montefusco</h2>
+           <p class="botella__ficha">Científico, académico universitario y doctor en neurociencia, con más de diez años en investigación e innovación tecnológica. Esa formación se traduce en una forma de trabajar: observar, probar y decidir con precisión en cada etapa.</p>
+           <p class="botella__ficha" style="font-family:var(--serif);font-style:italic;font-size:clamp(1.05rem,2.8vw,1.4rem);color:var(--oro-claro);line-height:1.4">“Buscamos rescatar la historia, las tradiciones y la cultura campesina, y ponerlas en valor a través de destilados de excelencia real.”</p>
+         </div>
+       </div>
+     </div>
+   </div>
+
+   <!-- 6 · atravesamos el alambique -->
+   <div class="mk-zshot mk-zfog" style="--zi:6">
+     <div class="dive"><img class="mk-fx-dive" src="assets/alambique.webp" alt="Alambique de cobre de la destilería en Valdivia"></div>
+     <div class="dive__pie">
+       <p>Alambiques de cobre. Cortes elegidos a mano, lote por lote.</p>
+     </div>
+   </div>
+
+   <!-- 7 · Gin Original -->
+   <div class="mk-zshot mk-zfog" style="--zi:7">
+     <div class="plano plano--ancho velo">
+       <div class="botella">
+         <div class="botella__foto mk-zdepth" style="--z:90px">
+           <img src="assets/gin-original.webp" alt="Botella de Gin Brouwershaven Original 750 ml">
+         </div>
+         <div>
+           <span class="medalla"><b>Oro</b> Catad'Or World Spirits 2023</span>
+           <h2 class="botella__nombre" style="margin-top:.7rem"><small>Gin Brouwershaven</small>Original</h2>
+           <p class="grado" style="margin-top:.5rem">750 ml · 47°GL · London Dry contemporáneo</p>
+           <p class="botella__ficha">Perfil cítrico, destilado en alambique tradicional con seis botánicos y agua pura de vertiente. Su graduación conserva una alta concentración de aceites esenciales: al enfriarse puede aparecer un velo blanco, expresión natural de su pureza.</p>
+           <div class="botella__pie">
+             <span class="precio">$22.990<small>Precio de destilería</small></span>
+             <a class="pedir" href="https://wa.me/56989672641?text=Hola%2C%20quiero%20pedir%20el%20Gin%20Brouwershaven%20Original%20750ml%20%28%2422.990%29." target="_blank" rel="noopener">Pedirlo por WhatsApp</a>
+           </div>
+         </div>
+       </div>
+     </div>
+   </div>
+
+   <!-- 8 · Gin Murta -->
+   <div class="mk-zshot mk-zfog" style="--zi:8">
+     <div class="plano plano--ancho velo">
+       <div class="botella">
+         <div class="botella__foto mk-zdepth" style="--z:90px">
+           <img src="assets/gin-murta.webp" alt="Botella de Gin Brouwershaven Murta 750 ml">
+         </div>
+         <div>
+           <span class="medalla"><b>Oro</b> Catad'Or Spirits 2024</span>
+           <h2 class="botella__nombre" style="margin-top:.7rem"><small>Gin Brouwershaven</small>Murta</h2>
+           <p class="grado" style="margin-top:.5rem">750 ml · 41°GL · Gin infusionado silvestre</p>
+           <p class="botella__ficha">Infusión natural en frío de murta Red Pearl, recolectada a mano en la Región de Los Ríos, sobre el gin original de seis botánicos. Sin saborizantes ni azúcares añadidos: color cobrizo suave que al mezclarse se vuelve un rosado intenso.</p>
+           <div class="botella__pie">
+             <span class="precio">$27.990<small>Precio de destilería</small></span>
+             <a class="pedir" href="https://wa.me/56989672641?text=Hola%2C%20quiero%20pedir%20el%20Gin%20Brouwershaven%20Murta%20750ml%20%28%2427.990%29." target="_blank" rel="noopener">Pedirlo por WhatsApp</a>
+           </div>
+         </div>
+       </div>
+     </div>
+   </div>
+
+   <!-- 9 · Brandy Tres Bandurrias · sin cifra de maduración hasta que el cliente confirme cuál es la correcta -->
+   <div class="mk-zshot mk-zfog" style="--zi:9">
+     <div class="plano plano--ancho velo">
+       <div class="botella">
+         <div class="botella__foto mk-zdepth" style="--z:90px">
+           <img src="assets/brandy.webp" alt="Botella de Brandy Tres Bandurrias 700 ml">
+         </div>
+         <div>
+           <span class="medalla medalla--plata"><b>Plata</b> Catad'Or World Spirits 2024</span>
+           <h2 class="botella__nombre" style="margin-top:.7rem"><small>Brandy</small>Tres Bandurrias</h2>
+           <p class="grado" style="margin-top:.5rem">700 ml · 46°GL · Manzana ancestral valdiviana</p>
+           <p class="botella__ficha">Doble destilación lenta en cobre a partir de chicha de manzanas patrimoniales. No pasa por madera: por eso es transparente, con cuerpo sedoso y notas de manzana verde, vainilla y miel. El bajativo del sur, en copa snifter y a temperatura ambiente.</p>
+           <div class="botella__pie">
+             <span class="precio">$42.990<small>Precio de destilería</small></span>
+             <a class="pedir" href="https://wa.me/56989672641?text=Hola%2C%20quiero%20pedir%20el%20Brandy%20Tres%20Bandurrias%20700ml%20%28%2442.990%29." target="_blank" rel="noopener">Pedirlo por WhatsApp</a>
+           </div>
+         </div>
+       </div>
+     </div>
+   </div>
+
+   <!-- 10 · atravesamos las murtas -->
+   <div class="mk-zshot mk-zfog" style="--zi:10">
+     <div class="dive"><img class="mk-fx-dive" src="assets/murtas.webp" alt="Murtas silvestres Red Pearl en el bosque valdiviano"></div>
+     <div class="dive__pie">
+       <p>Murta Red Pearl, recolectada a mano por recolectoras de Los Ríos.</p>
+     </div>
+   </div>
+
+   <!-- 11 · los seis botánicos -->
+   <div class="mk-zshot mk-zfog" style="--zi:11">
+     <div class="plano plano--ancho velo">
+       <h2 class="frase" style="max-width:24ch">Seis botánicos. <em>Todos presentes, todos esenciales.</em></h2>
+       <div class="botanicos">
+         <div class="botanico"><b>Enebro</b><span>Resinoso y estructural. Pino fresco y madera húmeda.</span></div>
+         <div class="botanico"><b>Murta Red Pearl</b><span>Dulzor silvestre nativo del bosque valdiviano.</span></div>
+         <div class="botanico"><b>Cardamomo</b><span>Exótico y perfumado.</span></div>
+         <div class="botanico"><b>Zeste de limón</b><span>Cítrico y vibrante.</span></div>
+         <div class="botanico"><b>Pimienta blanca y negra</b><span>Picor especiado.</span></div>
+         <div class="botanico"><b>Semillas de cilantro</b><span>Herbal y cítrico.</span></div>
+       </div>
+     </div>
+   </div>
+
+   <!-- 12 · packs -->
+   <div class="mk-zshot mk-zfog" style="--zi:12">
+     <div class="plano plano--ancho velo">
+       <h2 class="frase" style="max-width:22ch">Packs, cajas y <em>regalos de empresa.</em></h2>
+       <div class="packs">
+         <div class="pack"><img src="assets/pack-oros.webp" alt="Pack Gin Murta y Brandy Tres Bandurrias"><b>Gin Murta + Tres Bandurrias</b><span>$66.990</span></div>
+         <div class="pack"><img src="assets/duo.webp" alt="Pack Gin Original y Gin Murta"><b>Original + Murta</b><span>$47.490</span></div>
+         <div class="pack"><img src="assets/pack-copa.webp" alt="Pack Gin Original con copa oficial"><b>Original + copa oficial</b><span>$27.990</span></div>
+         <div class="pack"><img src="assets/pack-caja.webp" alt="Caja de 6 botellas de Gin Brouwershaven Original"><b>Caja de 6 · Original</b><span>$130.990</span></div>
+       </div>
+       <p class="cuerpo">Veintitrés referencias en total, desde la petaca de 200 ml ($8.490) hasta la caja de madera de seis Tres Bandurrias ($244.990). Estuches de madera y copas grabadas para regalos corporativos, con envíos consolidados o individuales.</p>
+     </div>
+   </div>
+
+   <!-- 13 · las cifras -->
+   <div class="mk-zshot mk-zfog" style="--zi:13">
+     <div class="fondo" aria-hidden="true"><img src="assets/gente.webp" alt=""></div>
+     <div class="plano velo">
+       <div class="cifras">
+         <div class="cifra"><b>3</b><span>Medallas Catad'Or</span></div>
+         <div class="cifra"><b>6</b><span>Botánicos en el gin</span></div>
+         <div class="cifra"><b>6 kW</b><span>Solares instalados</span></div>
+         <div class="cifra"><b>10</b><span>Bares y emporios que lo venden</span></div>
+       </div>
+       <p class="cuerpo">Captamos agua de lluvia para enfriar los alambiques en circuito cerrado, la pomasa de manzana se va a compost con colaboradores locales, y compramos directo a pequeños agricultores y recolectoras de la región.</p>
+     </div>
+   </div>
+
+   <!-- 14 · dónde encontrarlo -->
+   <div class="mk-zshot mk-zfog" style="--zi:14">
+     <div class="plano plano--ancho velo">
+       <h2 class="frase" style="max-width:24ch">No se vende en todas partes. <em>Se vende aquí.</em></h2>
+       <div class="puntos">
+         <div class="punto"><b>Botánica Bar</b><span>Esmeralda 686, Valdivia</span></div>
+         <div class="punto"><b>Brio Restobar</b><span>Libertad 120, Valdivia</span></div>
+         <div class="punto"><b>Bar 55</b><span>O'Higgins 355, Valdivia</span></div>
+         <div class="punto"><b>The Growler Isla Teja</b><span>Saelzer 60, Isla Teja</span></div>
+         <div class="punto"><b>Teja Market</b><span>Los Robles 102, Isla Teja</span></div>
+         <div class="punto"><b>Emporio Haverbeck</b><span>General Lagos 1920, Valdivia</span></div>
+         <div class="punto"><b>Licorería Valdiviana</b><span>Arauco 405, Valdivia</span></div>
+         <div class="punto"><b>Bar Liguria</b><span>Av. Providencia 1353, Santiago</span></div>
+         <div class="punto"><b>La Vinoteca</b><span>Av. Vitacura 5650, Santiago</span></div>
+         <div class="punto"><b>Emporio Terruño</b><span>Condell 1402, Barrio Italia, Santiago</span></div>
+       </div>
+       <p class="cuerpo">Y despachamos a todo Chile continental con Blue Express, embalado con seguridad ecológica.</p>
+     </div>
+   </div>
+
+   <!-- 15 · B2B -->
+   <div class="mk-zshot mk-zfog" style="--zi:15">
+     <div class="fondo" aria-hidden="true"><img src="assets/servicio.webp" alt=""></div>
+     <div class="plano plano--ancho velo">
+       <p class="kicker">Para marcas y emprendedores</p>
+       <h2 class="frase" style="max-width:24ch">Destilamos <em>el producto de otros.</em></h2>
+       <div class="b2b">
+         <div><b>Desarrollo de recetas</b><span>Trabajamos contigo hasta dar con el producto que tienes en la cabeza.</span></div>
+         <div><b>Pruebas y escalamiento</b><span>Ajustamos la receta hasta el sabor exacto que andas buscando.</span></div>
+         <div><b>Maquila y envasado</b><span>Producción de lotes pequeños, embotellados y listos para distribuir.</span></div>
+         <div><b>Capacitación técnica</b><span>Formación teórico-práctica en destilación, para decidir con fundamento.</span></div>
+       </div>
+       <p class="cuerpo">Planta en Valdivia con las resoluciones vigentes para producir licores y destilados. Alambiques de cobre de 3 a 500 litros: desarrollo de receta, pruebas, escalamiento y producción comercial bajo el mismo techo.</p>
+     </div>
+   </div>
+
+   <!-- 16 · el llamado -->
+   <div class="mk-zshot mk-zfog" style="--zi:16">
+     <div class="plano velo">
+       <p class="cuerpo" style="margin-top:0">Pedidos, regalos de empresa, cartas de bar y cotizaciones de maquila. Contesta la destilería.</p>
+       <a class="telefonazo" href="tel:+56989672641">+56 9 8967 2641</a>
+       <div class="acciones">
+         <a class="wa-grande mk-pulse" href="https://wa.me/56989672641?text=Hola%2C%20quiero%20hablar%20con%20la%20destiler%C3%ADa." target="_blank" rel="noopener">Escribir por WhatsApp</a>
+         <a class="pedir" href="mailto:contacto@destileriapetricor.com">contacto@destileriapetricor.com</a>
+       </div>
+       <p class="dato" style="margin-top:clamp(1.4rem,3.4vw,2.2rem)">Runca 590, Villa Rucahue · Valdivia</p>
+     </div>
+   </div>
+
+  </div>
+ </div>
+</div>
+</main>
+
+<!-- Cierre estático: aquí no se anima nada. -->
+<footer class="cierre">
+  <div class="cierre__rejilla">
+    <div>
+      <img src="assets/logo.svg" alt="Destilería Petricor" style="width:120px;margin-bottom:1.2rem">
+      <p>Destilados artesanales de la selva valdiviana. Gin Brouwershaven y Brandy Tres Bandurrias, elaborados en planta propia en Valdivia, Región de Los Ríos.</p>
+      <p style="margin-top:1rem;color:var(--oro-claro)">Oro Catad'Or 2023 · Oro Catad'Or 2024 · Plata Catad'Or 2024</p>
+    </div>
+    <div>
+      <h3>Llámanos o escríbenos</h3>
+      <a class="cierre__tel" href="tel:+56989672641">+56 9 8967 2641</a>
+      <ul>
+        <li><a href="https://wa.me/56989672641?text=Hola%2C%20quiero%20hablar%20con%20la%20destiler%C3%ADa." target="_blank" rel="noopener">WhatsApp: +56 9 8967 2641</a></li>
+        <li><a href="mailto:contacto@destileriapetricor.com">contacto@destileriapetricor.com</a></li>
+        <li><a href="https://www.instagram.com/destileriapetricor/" target="_blank" rel="noopener">Instagram @destileriapetricor</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>La destilería</h3>
+      <p>Runca 590, Villa Rucahue<br>Valdivia, Región de Los Ríos<br>Chile</p>
+      <p style="margin-top:.8rem"><a href="https://www.google.com/maps/search/?api=1&query=Runca+590+Villa+Rucahue+Valdivia" target="_blank" rel="noopener">Ver en Google Maps</a></p>
+      <p style="margin-top:1rem;color:var(--tenue)">Despacho a todo Chile continental con Blue Express.</p>
+    </div>
+    <div>
+      <h3>Dónde comprarlo</h3>
+      <ul>
+        <li>Valdivia · Botánica Bar, Brio Restobar, Bar 55, The Growler Isla Teja</li>
+        <li>Valdivia · Teja Market, Emporio Haverbeck, Licorería Valdiviana</li>
+        <li>Santiago · Bar Liguria, La Vinoteca Vitacura, Emporio Terruño</li>
+      </ul>
+    </div>
+  </div>
+  <div class="cierre__legal">
+    <span>© Destilería Petricor · Valdivia, Chile</span>
+    <span class="aviso">Bebe con moderación · Prohibida su venta a menores de 18 años</span>
+  </div>
+  <p class="cierre__nota">Propuesta de rediseño. No es el sitio oficial de Destilería Petricor.</p>
+</footer>
+
+<script src="motion.js"></script>
+<script>
+(function(){
+  var p = document.getElementById('puerta');
+  var ok = 'petricor_mayor_edad';
+  try { if (localStorage.getItem(ok) !== 'si') p.hidden = false; } catch(e) { p.hidden = false; }
+  if (!p.hidden) document.body.style.overflow = 'hidden';
+  document.getElementById('soy-mayor').addEventListener('click', function(){
+    try { localStorage.setItem(ok,'si'); } catch(e){}
+    p.hidden = true;
+    document.body.style.overflow = '';
+  });
+  document.getElementById('soy-menor').addEventListener('click', function(){
+    p.querySelector('.puerta__caja').innerHTML =
+      '<h2>Vuelve cuando cumplas 18.</h2>' +
+      '<p>Gracias por tu honestidad. Este sitio solo puede mostrarse a personas mayores de edad.</p>';
+  });
+})();
+</script>
+</body>
+</html>
